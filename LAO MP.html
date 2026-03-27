@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ລາຍງານ Microplanning</title>
+    <style>
+        :root {
+            --primary: #1e40af; /* Deep Blue */
+            --secondary: #3b82f6; /* Bright Blue */
+            --accent: #10b981; /* Emerald Green */
+            --warning: #f59e0b; /* Amber */
+            --danger: #ef4444; /* Red */
+            --female: #ec4899; /* Pink */
+            --male: #3b82f6; /* Blue */
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+        }
+
+        body {
+            font-family: 'Phetsarath OT', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+        }
+
+        .infographic-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* --- Header Section --- */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .header-section h1 {
+            margin: 0;
+            font-size: 42px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header-section p {
+            font-size: 18px;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        .header-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Content Blocks --- */
+        .content-section {
+            padding: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* --- Cards --- */
+        .info-card {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 25px;
+            border-top: 5px solid var(--secondary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        .info-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Custom Lists --- */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+        .check-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .alert-list {
+            list-style: none;
+            padding: 0;
+        }
+        .alert-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .alert-list li::before {
+            content: '!';
+            position: absolute;
+            left: 0;
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 18px;
+            background: #fee2e2;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Timeline / Implementation --- */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+            padding: 0 15px;
+            position: relative;
+        }
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 0;
+            width: 1px;
+            height: 50%;
+            background: #cbd5e1;
+        }
+        .timeline-icon {
+            width: 50px;
+            height: 50px;
+            background: #eff6ff;
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .timeline-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .timeline-text {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* --- Demographics Bar --- */
+        .demo-container {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        .demo-total {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .demo-bar-wrap {
+            height: 40px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            margin: 20px 0;
+            display: flex;
+            overflow: hidden;
+        }
+        .demo-bar-female {
+            background-color: var(--female);
+            width: 72%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .demo-bar-male {
+            background-color: var(--male);
+            width: 28%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .demo-labels {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        .text-female { color: var(--female); }
+        .text-male { color: var(--male); }
+
+        /* --- Progress Flow --- */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            background: #f0fdf4;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px dashed #bbf7d0;
+        }
+        .flow-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .flow-circle.base { border: 4px solid #cbd5e1; }
+        .flow-circle.final { border: 4px solid var(--secondary); background: var(--secondary); color: white; }
+        
+        .flow-value { font-size: 36px; font-weight: bold; line-height: 1; }
+        .flow-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; opacity: 0.8; }
+        
+        .flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--accent);
+        }
+        .flow-arrow-line {
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            position: relative;
+        }
+        .flow-arrow-line::after {
+            content: '';
+            position: absolute;
+            right: -2px;
+            top: -6px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid var(--accent);
+        }
+        .flow-arrow-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- Recommendation Banner --- */
+        .recom-banner {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .recom-banner::before {
+            content: '★';
+            position: absolute;
+            font-size: 150px;
+            color: rgba(255,255,255,0.05);
+            top: -30px;
+            right: -20px;
+        }
+        .recom-banner h3 {
+            color: #fbbf24;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .action-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-left: 4px solid #fbbf24;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Signature --- */
+        .signature-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .sig-box {
+            width: 300px;
+        }
+        .sig-row {
+            display: flex;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .sig-label {
+            width: 100px;
+            color: var(--text-gray);
+        }
+        .sig-value {
+            flex: 1;
+            font-weight: bold;
+            border-bottom: 1px dotted #cbd5e1;
+        }
+        .sig-placeholder {
+            height: 60px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 12px;
+            padding-bottom: 5px;
+        }
+
+        /* Responsive Print */
+        @media print {
+            body { background: white; padding: 0; }
+            .infographic-container { box-shadow: none; max-width: 100%; border-radius: 0; }
+            .header-section { background: var(--primary) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .demo-bar-female, .demo-bar-male, .flow-circle.final, .flow-arrow-badge, .recom-banner { 
+                -webkit-print-color-adjust: exact; print-color-adjust: exact; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-container">
+        
+        <!-- HEADER -->
+        <div class="header-section">
+            <h1>Microplanning</h1>
+            <p>ການຫັນເປັນດິຈິຕອນ ໃນການປ້ອນຂໍ້ມູນອອນລາຍ</p>
+            <div class="header-date">ພະຈິກ - ທັນວາ 2025</div>
+        </div>
+
+        <div class="content-section">
+            
+            <!-- SUMMARY GRID -->
+            <div class="grid-2">
+                <div class="info-card">
+                    <h3>💡 Microplanning ແມ່ນຫຍັງ?</h3>
+                    <p style="font-size: 14px; line-height: 1.6;">
+                        ແມ່ນຂະບວນການວາງແຜນຈາກຂັ້ນລຸ່ມຂຶ້ນເທິງ ທີ່ໃຊ້ໃນວຽກງານສາທາລະນະສຸກ ເພື່ອຮັບປະກັນວ່າການບໍລິການດ້ານສຸຂະພາບ, ໂດຍສະເພາະແມ່ນແຜນງານສັກຢາກັນພະຍາດ ແລະ ສຸຂະພາບແມ່ແລະເດັກ, ເຂົ້າເຖິງທຸກຊຸມຊົນ ແລະ ທຸກຄົນ.
+                    </p>
+                    <div style="background: #eff6ff; padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 13px; border-left: 3px solid var(--secondary);">
+                        <strong>ຈຸດປະສົງ:</strong> ບັນລຸການຄຸ້ມຄອງ 100% ແລະ ຮັບປະກັນຄວາມສະເໝີພາບໃນການເຂົ້າເຖິງການບໍລິການສຸຂະພາບ, ແມ່ນແຕ່ໃນກຸ່ມປະຊາກອນທີ່ຢູ່ຫ່າງໄກສອກຫຼີກທີ່ສຸດ.
+                    </div>
+                </div>
+                
+                <div class="info-card" style="border-top-color: var(--accent);">
+                    <h3 style="color: var(--accent);">🎯 ເປັນຫຍັງຈຶ່ງຈຳເປັນ?</h3>
+                    <ul class="check-list">
+                        <li>ເຂົ້າເຖິງຜູ້ທີ່ຍັງເຂົ້າບໍ່ເຖິງ</li>
+                        <li>ການຈັດສັນຊັບພະຍາກອນຢ່າງມີປະສິດທິຜົນ</li>
+                        <li>ການລະບຸສິ່ງກີດຂວາງ</li>
+                        <li>ການປັບປຸງອັດຕາການຄຸ້ມຄອງ</li>
+                        <li>ການມີສ່ວນຮ່ວມຂອງຊຸມຊົນ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- IMPLEMENTATION TIMELINE -->
+            <h2 class="section-title">ຂັ້ນຕອນການຈັດຕັ້ງປະຕິບັດ</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">⏱</div>
+                    <div class="timeline-title">ເວລາໃດ</div>
+                    <div class="timeline-text">ປະຈຳປີ ຫຼື ທຸກໆ 6 ເດືອນ</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">👥</div>
+                    <div class="timeline-title">ໃຜແດ່</div>
+                    <div class="timeline-text">ພະນັກງານຫ້ອງການສາທາລະນະສຸກເມືອງ, ນາຍບ້ານ, ອາສາສະໝັກ & JSI</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">📍</div>
+                    <div class="timeline-title">ສະຖານທີ່</div>
+                    <div class="timeline-text">ໃນຊຸມຊົນ / ຫ້ອງການເມືອງ</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">⚙️</div>
+                    <div class="timeline-title">ວິທີການ</div>
+                    <div class="timeline-text">ການສ້າງແຜນທີ່ແບບມີສ່ວນຮ່ວມ & ຄິດໄລ່ຊັບພະຍາກອນ</div>
+                </div>
+            </div>
+
+            <!-- DEMOGRAPHICS -->
+            <h2 class="section-title">ຂໍ້ມູນຜູ້ເຂົ້າຮ່ວມ</h2>
+            <div class="demo-container">
+                <div class="demo-total">89</div>
+                <div style="color: var(--text-gray); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">ຜູ້ເຂົ້າຮ່ວມທັງໝົດ ຈາກ 5 ເມືອງ</div>
+                
+                <div class="demo-bar-wrap">
+                    <div class="demo-bar-female">72%</div>
+                    <div class="demo-bar-male">28%</div>
+                </div>
+                
+                <div class="demo-labels">
+                    <div class="text-female">👩 ຍິງ (64 ທ່ານ)</div>
+                    <div class="text-male">👨 ຊາຍ (25 ທ່ານ)</div>
+                </div>
+            </div>
+
+            <!-- KNOWLEDGE ACQUISITION -->
+            <h2 class="section-title">ການຮັບຮູ້ຂໍ້ມູນ (ກ່ອນ vs ຫຼັງ)</h2>
+            <div class="flow-container">
+                <div class="flow-circle base">
+                    <div class="flow-value" style="color: #64748b;">68%</div>
+                    <div class="flow-label">ກ່ອນຝຶກ</div>
+                </div>
+                
+                <div class="flow-arrow">
+                    <div class="flow-arrow-badge">+16%</div>
+                    <div class="flow-arrow-line"></div>
+                    <div style="font-size: 12px; margin-top: 10px; font-weight: bold;">ເຕີບໂຕ: 23.5%</div>
+                </div>
+
+                <div class="flow-circle final">
+                    <div class="flow-value">84%</div>
+                    <div class="flow-label" style="color: rgba(255,255,255,0.8);">ຫຼັງຝຶກ</div>
+                </div>
+            </div>
+
+            <!-- FINDINGS GRID -->
+            <h2 class="section-title">ການຄົ້ນພົບທີ່ສຳຄັນ</h2>
+            <div class="grid-2">
+                <div class="info-card" style="border-top-color: var(--accent); background: #f0fdf4;">
+                    <h3 style="color: var(--accent);">✅ ຈຸດແຂງ</h3>
+                    <ul class="check-list">
+                        <li>ມີຄວາມຊຳນານສູງໃນການຄິດໄລ່ເປີເຊັນຈາກຂໍ້ມູນລະດັບເມືອງ.</li>
+                        <li>ສາມາດເຊື່ອມຕໍ່ແບບຟອມ 1.1 ເຂົ້າກັບແບບຟອມ 4 ໄດ້ສຳເລັດ (Manual & Excel).</li>
+                        <li>ມີການຮຽນຮູ້ແບບເພື່ອນຊ່ວຍເພື່ອນຢ່າງຫ້າວຫັນ.</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card" style="border-top-color: var(--danger); background: #fef2f2;">
+                    <h3 style="color: var(--danger);">⚠️ ຈຸດທີ່ຄວນປັບປຸງ</h3>
+                    <ul class="alert-list">
+                        <li>ມີຄວາມຫຍຸ້ງຍາກໃນການຈັດການຂໍ້ຜິດພາດໃນການຊິງຄ໌ຂໍ້ມູນ (ອອບລາຍ/ອິນເຕີເນັດຊ້າ).</li>
+                        <li>ການຂາດການນຳໃຊ້ອີເມວ (Gmail) ເຮັດໃຫ້ມີຂໍ້ຈຳກັດໃນການນຳໃຊ້ຜະລິດຕະພັນ Google.</li>
+                        <li>ບັນຫາຄວາມເຂົ້າກັນໄດ້ຂອງບຣາວເຊີ (ແອັບລຸ້ນເກົ່າ/ການຕັ້ງຄ່າພາສາເລີ່ມຕົ້ນ).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RECOMMENDATIONS -->
+            <div class="recom-banner">
+                <h3>📌 ຂໍ້ສະເໜີແນະ</h3>
+                <ul style="line-height: 1.8; margin-bottom: 0;">
+                    <li>ແນະນຳໃຫ້ດຳເນີນການປ່ຽນຜ່ານໄປສູ່ການນຳໃຊ້ແບບຟອມ microplanning ແບບອອນລາຍ ເນື່ອງຈາກອັດຕາຄວາມຊຳນານສູງເຖິງ <strong>84%</strong>.</li>
+                    <li>ຄວນພິຈາລະນາສະຖານທີ່ຝຶກອົບຮົມທີ່ມີສັນຍານອິນເຕີເນັດຮອງຮັບ.</li>
+                    <li>ຄວນສ້າງບັນຊີອີເມວ (Gmail) ກ່ອນເລີ່ມການຝຶກອົບຮົມ.</li>
+                    <li>ເນື່ອງຈາກຫົວຂໍ້ກ່ຽວຂ້ອງກັບທັກສະດ້ານໄອທີ, ອາດຈະຕ້ອງມີຜູ້ຊ່ວຍຝຶກອົບຮົມເພີ່ມເຕີມ.</li>
+                </ul>
+                <div class="action-item">
+                    ສິ່ງທີ່ຕ້ອງປະຕິບັດ: ໃຫ້ການຝຶກສອນເພີ່ມເຕີມແບບເຈາະຈົງສຳລັບຊ່ອງຫວ່າງຄວາມຮູ້ 16% ທີ່ຍັງເຫຼືອຢູ່.
+                </div>
+            </div>
+
+            <!-- SIGNATURE -->
+            <div class="signature-section">
+                <div class="sig-box">
+                    <div class="sig-row">
+                        <div class="sig-label">ກະກຽມໂດຍ:</div>
+                        <div class="sig-value">Keut</div>
+                    </div>
+                    <div class="sig-row">
+                        <div class="sig-label">ຕຳແໜ່ງ:</div>
+                        <div class="sig-value">PMEL</div>
+                    </div>
+                    <div class="sig-row">
+                        <div class="sig-label">ລາຍເຊັນ:</div>
+                        <div class="sig-value">
+                            <div class="sig-placeholder">[ ລາຍເຊັນ ]</div>
+                        </div>
+                    </div>
+                    <div class="sig-row" style="margin-top: 15px;">
+                        <div class="sig-label">ວັນທີ:</div>
+                        <div class="sig-value">09-02-2026</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
